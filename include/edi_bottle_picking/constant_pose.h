@@ -39,7 +39,9 @@ namespace constant_pose
 			node_ = std::make_shared<rclcpp::Node>("constant_pose_node", node_options);
 
 			moveit_visual_tools_.reset(new moveit_visual_tools::MoveItVisualTools(node_, "base_link", "/moveit_visual_markers"));
-			moveit_visual_tools_->loadPlanningSceneMonitor();
+			// No loadPlanningSceneMonitor(): its monitor publishes a full (empty-world) scene on
+			// /planning_scene that move_group applies, removing every collision object added before
+			// this node started (add_pad's base_table). These tools only draw markers.
 			moveit_visual_tools_->loadMarkerPub(true);
 			moveit_visual_tools_->waitForMarkerSub();
 			moveit_visual_tools_->loadRobotStatePub("display_robot_state");
