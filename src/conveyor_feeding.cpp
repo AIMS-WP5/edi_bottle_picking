@@ -1,4 +1,5 @@
 #include <edi_bottle_picking/conveyor_feeding.h>
+#include <edi_bottle_picking/startup_cleanup.h>
 #include <csignal>
 
 using namespace conveyor_feeding;
@@ -51,6 +52,8 @@ int main(int argc, char ** argv)
   }
 
   application.moveit_visual_tools_->deleteAllMarkers();
+
+  edi_bottle_picking::clear_leftover_object(manipulator, LOGGER);
 
   application.move_group_ptr->setStartState(*application.move_group_ptr->getCurrentState());
 

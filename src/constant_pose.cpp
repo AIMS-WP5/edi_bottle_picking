@@ -1,4 +1,5 @@
 #include <edi_bottle_picking/constant_pose.h>
+#include <edi_bottle_picking/startup_cleanup.h>
 #include <csignal>
 
 using namespace constant_pose;
@@ -52,6 +53,8 @@ int main(int argc, char ** argv)
   }
 
   application.moveit_visual_tools_->deleteAllMarkers();
+
+  edi_bottle_picking::clear_leftover_object(manipulator, LOGGER);
 
   application.move_group_ptr->setStartState(*application.move_group_ptr->getCurrentState());
 
