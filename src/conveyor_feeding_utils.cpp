@@ -145,6 +145,7 @@ bool ConveyorFeedingUtils::run()
 	grasp_pose_stamped.header.frame_id = "realsense_455_on_stand";
 	geometry_msgs::msg::PoseStamped pick_pose_stamped = manipulator_.transform_pose("world", grasp_pose_stamped);
 	geometry_msgs::msg::Pose pick_pose = pick_pose_stamped.pose;
+	// pick_pose.position.y += -0.03; // to grasp the bottle near the top, not the middle
 	manipulator_.world_marker_->publishAxisLabeled(pick_pose, "Object_pose");
 	manipulator_.world_marker_->trigger();
 	pick_pose = check_pose_angle(pick_pose, 0);
